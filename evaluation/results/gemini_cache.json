@@ -1,0 +1,818 @@
+{
+ "gemini-3.5-flash|healthy/pv_apple_healthy_1.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "heavy pest stippling",
+  "ai_reason": "The leaf shows fine stippling across its surface consistent with mite or pest damage.",
+  "ai_ms": 6363.6,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_apple_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf appears vibrant green, firm, and shows no signs of disease or damage.",
+  "ai_ms": 4965.9,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_apple_healthy_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf appears vibrant green and completely free of spots or wilting.",
+  "ai_ms": 2318.8,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_apple_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The leaf appears vibrant green and firm with no visible signs of damage or disease.",
+  "ai_ms": 4548.4,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_apple_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf looks healthy",
+  "ai_reason": "The leaf appears vibrant green, intact, and free from any spots or discoloration.",
+  "ai_ms": 4479.5,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_blueberry_healthy_1.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The leaf appears vibrant green, firm, and completely healthy.",
+  "ai_ms": 3448.3,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_blueberry_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The leaf appears vibrant green, firm, and free of discoloration or damage.",
+  "ai_ms": 6445.3,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_blueberry_healthy_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf appears deep green, firm, and undamaged.",
+  "ai_ms": 15491.7,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_blueberry_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf looks healthy",
+  "ai_reason": "The leaf appears vibrant green, firm, and undamaged.",
+  "ai_ms": 3386.6,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_blueberry_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The leaf appears firm, vibrant green, and free of any visible defects.",
+  "ai_ms": 3573.8,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_cherry_healthy_1.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf appears vibrant green and free of any visible pests or diseases.",
+  "ai_ms": 2462.0,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_cherry_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The leaf appears firm, vibrant green, and free of any spots or discoloration.",
+  "ai_ms": 5454.3,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_cherry_healthy_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf appears vibrant green and firm with no signs of disease or wilting.",
+  "ai_ms": 3284.4,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_cherry_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf appears vibrant green, firm, and free of discoloration or signs of damage.",
+  "ai_ms": 5929.7,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_cherry_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The leaf appears vibrant green, firm, and free of any visible spots or disease.",
+  "ai_ms": 16848.8,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_grape_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf appears vibrant green and firm with no visible signs of damage or disease.",
+  "ai_ms": 6297.7,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_grape_healthy_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf appears vibrant green, firm, and free from any spots or discoloration.",
+  "ai_ms": 2596.5,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_grape_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf is vibrant green, firm, and shows no significant signs of wilting or disease.",
+  "ai_ms": 4316.0,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_grape_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The visible leaf is a vibrant green color without spots or signs of wilt.",
+  "ai_ms": 6868.8,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_peach_healthy_1.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf looks healthy",
+  "ai_reason": "The visible leaf is vibrant green with no signs of wilting or damage.",
+  "ai_ms": 6056.0,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_peach_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The single visible leaf is vibrant green, firm, and free of discoloration.",
+  "ai_ms": 19987.1,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash|healthy/pv_peach_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The visible leaf appears firm, vibrant green, and free from any discoloration or damage.",
+  "ai_ms": 15143.5,
+  "ai_model": "gemini-3.5-flash"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_apple_healthy_1.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "single leaf",
+  "ai_reason": "The image only shows a single detached leaf instead of a complete plant.",
+  "ai_ms": 10013.2,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_apple_black_rot_1.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf spots present",
+  "ai_reason": "The visible leaf shows distinct brown spots and localized necrosis.",
+  "ai_ms": 4711.1,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_apple_healthy_2.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "detached leaf",
+  "ai_reason": "The image shows a single detached leaf rather than a living, potted plant.",
+  "ai_ms": 3343.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_apple_black_rot_2.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf showing disease spots",
+  "ai_reason": "The leaf exhibits visible brown spots and lesions indicating potential disease or damage.",
+  "ai_ms": 5165.9,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_apple_healthy_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf looks healthy",
+  "ai_reason": "The visible leaf is green and firm with no signs of distress or disease.",
+  "ai_ms": 4734.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_apple_black_rot_3.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf damage present",
+  "ai_reason": "The leaf shows browning and missing tissue along the edge.",
+  "ai_ms": 1614.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_apple_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "Healthy green leaf",
+  "ai_reason": "The single visible leaf is vibrant green with clear veins and no signs of damage.",
+  "ai_ms": 9186.0,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_apple_black_rot_4.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf spots present",
+  "ai_reason": "The leaf shows visible brown spots and lesions indicating potential disease.",
+  "ai_ms": 2416.5,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_apple_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf is vibrant green with no visible signs of damage or dryness.",
+  "ai_ms": 2782.7,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_apple_black_rot_5.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf damaged and spotted",
+  "ai_reason": "The leaf shows visible spots and physical damage.",
+  "ai_ms": 3172.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_blueberry_healthy_1.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The single visible leaf is vibrant green and firm.",
+  "ai_ms": 6157.3,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_grape_black_rot_1.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf spots present",
+  "ai_reason": "The leaf shows visible brown spots and lesions indicating potential disease.",
+  "ai_ms": 2325.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_blueberry_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The single visible leaf is green, firm, and shows no signs of damage.",
+  "ai_ms": 3013.2,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_grape_black_rot_2.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf spots and damage",
+  "ai_reason": "The leaf shows visible brown spots and edge damage.",
+  "ai_ms": 15887.2,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_blueberry_healthy_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf detached",
+  "ai_reason": "Only a single detached green leaf is visible in the frame.",
+  "ai_ms": 2191.0,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_grape_black_rot_3.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf spots present",
+  "ai_reason": "The leaf shows visible brown spots indicative of disease or damage.",
+  "ai_ms": 2339.3,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_blueberry_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf is vibrant green, firm, and shows no signs of damage or distress.",
+  "ai_ms": 3298.8,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_grape_black_rot_4.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "disease symptoms present",
+  "ai_reason": "The leaf shows prominent dark brown spots and necrosis characteristic of a fungal infection.",
+  "ai_ms": 11068.8,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_blueberry_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The visible leaf appears green, firm, and in good condition.",
+  "ai_ms": 2036.7,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_grape_black_rot_5.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf spots present",
+  "ai_reason": "The leaf shows dark spots indicating potential disease.",
+  "ai_ms": 1917.0,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_cherry_healthy_1.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The leaf is vibrant green, firm, and shows no signs of damage or wilting.",
+  "ai_ms": 1787.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_orange_haunglongbing_1.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf showing yellowing",
+  "ai_reason": "The leaf exhibits noticeable yellowing on the right side, indicating potential stress or nutrient deficiency.",
+  "ai_ms": 2064.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_cherry_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf looks healthy",
+  "ai_reason": "The leaf is vibrant green with no visible signs of damage or dryness.",
+  "ai_ms": 7535.2,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_orange_haunglongbing_2.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf showing discoloration",
+  "ai_reason": "The leaf shows noticeable yellowing and spots indicating it is not fully healthy.",
+  "ai_ms": 2306.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_cherry_healthy_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The leaf is vibrant green and firm with only minor edge damage.",
+  "ai_ms": 3701.1,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_orange_haunglongbing_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The visible leaf is vibrant green and appears firm with no signs of damage.",
+  "ai_ms": 7610.1,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_cherry_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf appears green, vibrant, and firm with no visible signs of damage or distress.",
+  "ai_ms": 1740.2,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_orange_haunglongbing_4.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf showing spots",
+  "ai_reason": "The leaf displays visible spots and signs of discoloration.",
+  "ai_ms": 5858.8,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_cherry_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf is vibrant green with no visible signs of damage or dryness.",
+  "ai_ms": 13405.2,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_orange_haunglongbing_5.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf showing yellowing",
+  "ai_reason": "The leaf exhibits noticeable yellowing and discoloration on one side, indicating potential health issues.",
+  "ai_ms": 6782.8,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_grape_healthy_1.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf appears green and firm with no visible damage or disease.",
+  "ai_ms": 11486.1,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_potato_early_blight_1.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf showing spots",
+  "ai_reason": "The leaf exhibits visible spotting and browning along the edges, indicating disease or damage.",
+  "ai_ms": 6402.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_grape_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf is vibrant green with no visible signs of damage or wilting.",
+  "ai_ms": 1648.9,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_potato_early_blight_2.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "diseased or damaged",
+  "ai_reason": "The leaf shows significant spotting and browning, indicating potential disease or damage.",
+  "ai_ms": 6366.5,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_grape_healthy_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf appears green, firm, and free of visible damage.",
+  "ai_ms": 9322.3,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_potato_early_blight_3.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "diseased leaf",
+  "ai_reason": "The leaf shows severe browning, spotting, and tissue damage indicating disease.",
+  "ai_ms": 5728.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_grape_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf looks healthy",
+  "ai_reason": "The leaf is green and firm with no visible damage.",
+  "ai_ms": 1841.1,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_potato_early_blight_4.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "diseased or damaged",
+  "ai_reason": "The leaf shows significant spotting and dark lesions across its surface.",
+  "ai_ms": 6367.0,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_grape_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy single leaf",
+  "ai_reason": "The leaf appears green, firm, and free from any visible damage or discoloration.",
+  "ai_ms": 2291.8,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_potato_early_blight_5.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "diseased leaf",
+  "ai_reason": "The leaf shows severe browning, spots, and signs of disease.",
+  "ai_ms": 1902.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_peach_healthy_1.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy green leaf",
+  "ai_reason": "The leaf appears deeply green and firm with no visible signs of damage or distress.",
+  "ai_ms": 19271.5,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_squash_powdery_mildew_1.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "severe pest infestation",
+  "ai_reason": "The leaves are heavily covered in white spots, indicating pests or disease.",
+  "ai_ms": 7536.7,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_peach_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf appears healthy",
+  "ai_reason": "The visible leaf is green and firm with no apparent damage or discoloration.",
+  "ai_ms": 9469.8,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_squash_powdery_mildew_2.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "severe pest damage",
+  "ai_reason": "The leaf is heavily covered in white stippling and pests.",
+  "ai_ms": 8703.0,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_peach_healthy_3.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": true,
+  "ai_status": "dry single leaf",
+  "ai_reason": "Only a single detached and drying leaf is visible.",
+  "ai_ms": 6253.9,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_squash_powdery_mildew_3.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "pest infestation",
+  "ai_reason": "The leaves show heavy stippling and white residue indicating spider mite damage.",
+  "ai_ms": 9111.7,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_peach_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf appears healthy",
+  "ai_reason": "The visible leaf is green and shows no signs of damage or dehydration.",
+  "ai_ms": 10742.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_squash_powdery_mildew_4.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "diseased or pest infestation",
+  "ai_reason": "The leaves are covered in white spots, indicating powdery mildew or a pest problem.",
+  "ai_ms": 3992.1,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_peach_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf looks healthy",
+  "ai_reason": "The leaf is green and firm with no visible damage.",
+  "ai_ms": 2780.9,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_squash_powdery_mildew_5.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "pest infestation",
+  "ai_reason": "The leaf is covered in white spots indicating pests.",
+  "ai_ms": 6543.9,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_pepper_healthy_1.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "signs of pests",
+  "ai_reason": "The leaf shows fine stippling and white speckling characteristic of spider mite damage.",
+  "ai_ms": 6375.3,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_strawberry_leaf_scorch_1.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf spots and damage",
+  "ai_reason": "The leaf shows visible dark spots and small holes indicating disease or pest damage.",
+  "ai_ms": 6880.8,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_pepper_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "Healthy green leaf",
+  "ai_reason": "The visible leaf is vibrant green with no visible signs of damage, disease, or wilting.",
+  "ai_ms": 11460.2,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_strawberry_leaf_scorch_2.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "diseased leaf",
+  "ai_reason": "The leaves show heavy spotting and discoloration indicative of disease.",
+  "ai_ms": 10339.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_pepper_healthy_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The visible leaf is vibrant green and firm with no signs of damage.",
+  "ai_ms": 2354.0,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_strawberry_leaf_scorch_3.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "diseased leaf",
+  "ai_reason": "The leaf shows severe browning, spotting, and discoloration indicating disease.",
+  "ai_ms": 7132.9,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_pepper_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The visible leaf appears vibrant green and firm with no signs of damage.",
+  "ai_ms": 3548.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_strawberry_leaf_scorch_4.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "diseased or spotted",
+  "ai_reason": "The leaves show noticeable red-brown spots and discoloration indicative of disease.",
+  "ai_ms": 14609.5,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_pepper_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf looks healthy",
+  "ai_reason": "The visible green leaf appears vibrant and firm with no signs of damage.",
+  "ai_ms": 3688.0,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_strawberry_leaf_scorch_5.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf spots and damage",
+  "ai_reason": "The leaf shows visible dark spots, discoloration, and holes, indicating it is diseased.",
+  "ai_ms": 20924.1,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_potato_healthy_1.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf is vibrant green with no visible signs of damage or dryness.",
+  "ai_ms": 13495.0,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_tomato_early_blight_1.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf showing damage",
+  "ai_reason": "The leaf exhibits noticeable browning and spots along the edges.",
+  "ai_ms": 7272.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_potato_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf is vibrant green, firm, and shows no signs of damage or dehydration.",
+  "ai_ms": 4048.3,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_tomato_early_blight_2.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf spots and damage",
+  "ai_reason": "The leaf shows visible brown spots and discoloration indicating potential disease or damage.",
+  "ai_ms": 4498.2,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_potato_healthy_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf looks healthy",
+  "ai_reason": "The leaf is green, firm, and shows no visible signs of damage or disease.",
+  "ai_ms": 12953.3,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_tomato_early_blight_3.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf showing disease",
+  "ai_reason": "The leaf exhibits dark spots and browning edges indicating possible disease or damage.",
+  "ai_ms": 11276.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_potato_healthy_4.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf looks healthy",
+  "ai_reason": "The leaf is green and firm with no visible damage.",
+  "ai_ms": 21557.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_tomato_early_blight_4.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "diseased leaf",
+  "ai_reason": "The leaf shows significant necrosis, browning, and rot.",
+  "ai_ms": 2394.5,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_potato_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf looks healthy",
+  "ai_reason": "The visible leaf is green and appears firm.",
+  "ai_ms": 1771.2,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_tomato_early_blight_5.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf damage",
+  "ai_reason": "The leaf shows visible browning and necrosis at the top tip.",
+  "ai_ms": 6394.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_tomato_healthy_1.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "signs of disease",
+  "ai_reason": "The leaf shows visible stippling and discoloration indicating potential pest damage or disease.",
+  "ai_ms": 2353.7,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_tomato_tomato_yellow_leaf_curl_virus_1.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": true,
+  "ai_status": "leaf curling and yellowing",
+  "ai_reason": "The leaf appears distorted, curled, and shows signs of yellowing indicating stress or disease.",
+  "ai_ms": 9845.2,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_tomato_healthy_2.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "leaf appears healthy",
+  "ai_reason": "The leaf looks green and firm with no visible damage.",
+  "ai_ms": 9936.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_tomato_tomato_yellow_leaf_curl_virus_2.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": true,
+  "ai_status": "wilting leaf",
+  "ai_reason": "The leaf appears curled and shows signs of drying and discoloration.",
+  "ai_ms": 6752.0,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_tomato_healthy_3.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The leaf is vibrant green with no visible signs of damage or discoloration.",
+  "ai_ms": 12696.2,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_tomato_tomato_yellow_leaf_curl_virus_3.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf appears diseased",
+  "ai_reason": "The isolated leaf shows signs of puckering, discoloration, and potential disease.",
+  "ai_ms": 6256.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_tomato_healthy_4.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "pest damage",
+  "ai_reason": "The leaf shows severe stippling and damage characteristic of a mite infestation.",
+  "ai_ms": 8282.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_tomato_tomato_yellow_leaf_curl_virus_4.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": true,
+  "ai_status": "leaf showing damage",
+  "ai_reason": "The leaf exhibits browning and discoloration at the edges indicating distress.",
+  "ai_ms": 2765.6,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|healthy/pv_tomato_healthy_5.jpg": {
+  "ai_healthy": true,
+  "ai_needs_water": false,
+  "ai_status": "healthy leaf",
+  "ai_reason": "The visible leaf appears green, firm, and free from disease or damage.",
+  "ai_ms": 7681.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ },
+ "gemini-3.5-flash-lite|unhealthy/pv_tomato_tomato_yellow_leaf_curl_virus_5.jpg": {
+  "ai_healthy": false,
+  "ai_needs_water": false,
+  "ai_status": "leaf showing damage",
+  "ai_reason": "The leaf shows visible distortion, discoloration, and margin issues.",
+  "ai_ms": 9178.4,
+  "ai_model": "gemini-3.5-flash-lite"
+ }
+}

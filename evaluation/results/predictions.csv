@@ -1,0 +1,81 @@
+file,true_label,green_pct,yellow_pct,brown_pct,spots_pct,opencv_pred,opencv_ms,gemini_pred,gemini_status,gemini_reason,gemini_ms
+pv_apple_healthy_1.jpg,healthy,99.9,0.0,0.0,0.1,healthy,3.5,healthy,single leaf,The image only shows a single detached leaf instead of a complete plant.,10013.2
+pv_apple_healthy_2.jpg,healthy,42.8,0.0,49.1,8.1,unhealthy,3.88,unhealthy,detached leaf,"The image shows a single detached leaf rather than a living, potted plant.",3343.6
+pv_apple_healthy_3.jpg,healthy,91.5,4.5,0.7,3.3,unhealthy,3.28,healthy,leaf looks healthy,The visible leaf is green and firm with no signs of distress or disease.,4734.4
+pv_apple_healthy_4.jpg,healthy,99.9,0.0,0.0,0.1,healthy,2.88,healthy,Healthy green leaf,The single visible leaf is vibrant green with clear veins and no signs of damage.,9186.0
+pv_apple_healthy_5.jpg,healthy,98.9,0.0,0.1,1.0,healthy,2.43,healthy,healthy leaf,The leaf is vibrant green with no visible signs of damage or dryness.,2782.7
+pv_blueberry_healthy_1.jpg,healthy,96.6,1.6,1.2,0.6,healthy,2.37,healthy,healthy leaf,The single visible leaf is vibrant green and firm.,6157.3
+pv_blueberry_healthy_2.jpg,healthy,94.7,2.4,0.1,2.8,unhealthy,2.47,healthy,healthy leaf,"The single visible leaf is green, firm, and shows no signs of damage.",3013.2
+pv_blueberry_healthy_3.jpg,healthy,97.7,0.1,0.1,2.1,healthy,2.28,healthy,leaf detached,Only a single detached green leaf is visible in the frame.,2191.0
+pv_blueberry_healthy_4.jpg,healthy,97.2,2.4,0.2,0.2,healthy,2.43,healthy,healthy leaf,"The leaf is vibrant green, firm, and shows no signs of damage or distress.",3298.8
+pv_blueberry_healthy_5.jpg,healthy,99.8,0.1,0.1,0.1,healthy,2.65,healthy,healthy leaf,"The visible leaf appears green, firm, and in good condition.",2036.7
+pv_cherry_healthy_1.jpg,healthy,99.8,0.2,0.0,0.0,healthy,2.85,healthy,healthy green leaf,"The leaf is vibrant green, firm, and shows no signs of damage or wilting.",1787.6
+pv_cherry_healthy_2.jpg,healthy,98.7,0.6,0.1,0.6,healthy,2.73,healthy,leaf looks healthy,The leaf is vibrant green with no visible signs of damage or dryness.,7535.2
+pv_cherry_healthy_3.jpg,healthy,99.7,0.2,0.0,0.1,healthy,2.3,healthy,healthy green leaf,The leaf is vibrant green and firm with only minor edge damage.,3701.1
+pv_cherry_healthy_4.jpg,healthy,99.1,0.3,0.1,0.4,healthy,2.53,healthy,healthy leaf,"The leaf appears green, vibrant, and firm with no visible signs of damage or distress.",1740.2
+pv_cherry_healthy_5.jpg,healthy,89.1,0.1,6.7,4.1,unhealthy,2.77,healthy,healthy leaf,The leaf is vibrant green with no visible signs of damage or dryness.,13405.2
+pv_grape_healthy_1.jpg,healthy,95.5,1.5,0.8,2.2,unhealthy,2.83,healthy,healthy leaf,The leaf appears green and firm with no visible damage or disease.,11486.1
+pv_grape_healthy_2.jpg,healthy,98.4,0.9,0.0,0.7,healthy,2.62,healthy,healthy leaf,The leaf is vibrant green with no visible signs of damage or wilting.,1648.9
+pv_grape_healthy_3.jpg,healthy,97.6,0.7,0.3,1.3,healthy,2.67,healthy,healthy leaf,"The leaf appears green, firm, and free of visible damage.",9322.3
+pv_grape_healthy_4.jpg,healthy,99.2,0.6,0.0,0.2,healthy,2.51,healthy,leaf looks healthy,The leaf is green and firm with no visible damage.,1841.1
+pv_grape_healthy_5.jpg,healthy,95.1,1.3,1.6,2.1,unhealthy,2.63,healthy,healthy single leaf,"The leaf appears green, firm, and free from any visible damage or discoloration.",2291.8
+pv_peach_healthy_1.jpg,healthy,91.4,0.1,0.2,8.4,unhealthy,3.66,healthy,healthy green leaf,The leaf appears deeply green and firm with no visible signs of damage or distress.,19271.5
+pv_peach_healthy_2.jpg,healthy,95.5,0.6,0.4,3.5,healthy,2.96,healthy,leaf appears healthy,The visible leaf is green and firm with no apparent damage or discoloration.,9469.8
+pv_peach_healthy_3.jpg,healthy,92.8,0.0,0.0,7.2,unhealthy,2.92,unhealthy,dry single leaf,Only a single detached and drying leaf is visible.,6253.9
+pv_peach_healthy_4.jpg,healthy,97.7,0.2,0.0,2.1,healthy,2.75,healthy,leaf appears healthy,The visible leaf is green and shows no signs of damage or dehydration.,10742.4
+pv_peach_healthy_5.jpg,healthy,95.2,0.2,0.2,4.4,unhealthy,2.74,healthy,leaf looks healthy,The leaf is green and firm with no visible damage.,2780.9
+pv_pepper_healthy_1.jpg,healthy,99.9,0.0,0.0,0.0,healthy,2.6,unhealthy,signs of pests,The leaf shows fine stippling and white speckling characteristic of spider mite damage.,6375.3
+pv_pepper_healthy_2.jpg,healthy,99.9,0.0,0.0,0.1,healthy,2.84,healthy,Healthy green leaf,"The visible leaf is vibrant green with no visible signs of damage, disease, or wilting.",11460.2
+pv_pepper_healthy_3.jpg,healthy,99.9,0.0,0.0,0.1,healthy,2.79,healthy,healthy leaf,The visible leaf is vibrant green and firm with no signs of damage.,2354.0
+pv_pepper_healthy_4.jpg,healthy,98.0,0.1,0.2,1.7,healthy,2.91,healthy,healthy leaf,The visible leaf appears vibrant green and firm with no signs of damage.,3548.6
+pv_pepper_healthy_5.jpg,healthy,97.9,0.4,0.5,1.2,healthy,2.85,healthy,leaf looks healthy,The visible green leaf appears vibrant and firm with no signs of damage.,3688.0
+pv_potato_healthy_1.jpg,healthy,99.4,0.2,0.1,0.3,healthy,2.87,healthy,healthy leaf,The leaf is vibrant green with no visible signs of damage or dryness.,13495.0
+pv_potato_healthy_2.jpg,healthy,98.9,0.5,0.1,0.4,healthy,3.18,healthy,healthy leaf,"The leaf is vibrant green, firm, and shows no signs of damage or dehydration.",4048.3
+pv_potato_healthy_3.jpg,healthy,99.4,0.2,0.1,0.3,healthy,2.96,healthy,leaf looks healthy,"The leaf is green, firm, and shows no visible signs of damage or disease.",12953.3
+pv_potato_healthy_4.jpg,healthy,98.0,0.8,0.4,0.9,healthy,3.02,healthy,leaf looks healthy,The leaf is green and firm with no visible damage.,21557.6
+pv_potato_healthy_5.jpg,healthy,95.0,0.4,2.1,2.5,unhealthy,3.28,healthy,leaf looks healthy,The visible leaf is green and appears firm.,1771.2
+pv_tomato_healthy_1.jpg,healthy,97.7,0.9,0.0,1.3,healthy,3.03,unhealthy,signs of disease,The leaf shows visible stippling and discoloration indicating potential pest damage or disease.,2353.7
+pv_tomato_healthy_2.jpg,healthy,85.8,0.9,0.0,13.3,unhealthy,3.37,healthy,leaf appears healthy,The leaf looks green and firm with no visible damage.,9936.4
+pv_tomato_healthy_3.jpg,healthy,99.7,0.0,0.0,0.3,healthy,3.01,healthy,healthy leaf,The leaf is vibrant green with no visible signs of damage or discoloration.,12696.2
+pv_tomato_healthy_4.jpg,healthy,80.8,1.2,0.1,17.9,unhealthy,3.34,unhealthy,pest damage,The leaf shows severe stippling and damage characteristic of a mite infestation.,8282.4
+pv_tomato_healthy_5.jpg,healthy,99.6,0.0,0.0,0.4,healthy,3.12,healthy,healthy leaf,"The visible leaf appears green, firm, and free from disease or damage.",7681.4
+pv_apple_black_rot_1.jpg,unhealthy,93.0,2.1,4.5,0.4,unhealthy,2.99,unhealthy,leaf spots present,The visible leaf shows distinct brown spots and localized necrosis.,4711.1
+pv_apple_black_rot_2.jpg,unhealthy,94.6,1.1,2.9,1.4,unhealthy,2.86,unhealthy,leaf showing disease spots,The leaf exhibits visible brown spots and lesions indicating potential disease or damage.,5165.9
+pv_apple_black_rot_3.jpg,unhealthy,97.8,0.4,1.0,0.7,healthy,2.71,unhealthy,leaf damage present,The leaf shows browning and missing tissue along the edge.,1614.4
+pv_apple_black_rot_4.jpg,unhealthy,91.8,1.9,5.5,0.8,unhealthy,2.73,unhealthy,leaf spots present,The leaf shows visible brown spots and lesions indicating potential disease.,2416.5
+pv_apple_black_rot_5.jpg,unhealthy,83.2,1.1,0.8,14.9,unhealthy,2.96,unhealthy,leaf damaged and spotted,The leaf shows visible spots and physical damage.,3172.4
+pv_grape_black_rot_1.jpg,unhealthy,84.4,7.1,6.9,1.6,unhealthy,3.07,unhealthy,leaf spots present,The leaf shows visible brown spots and lesions indicating potential disease.,2325.6
+pv_grape_black_rot_2.jpg,unhealthy,94.7,1.3,2.7,1.4,unhealthy,2.94,unhealthy,leaf spots and damage,The leaf shows visible brown spots and edge damage.,15887.2
+pv_grape_black_rot_3.jpg,unhealthy,96.3,0.5,1.3,1.9,healthy,3.09,unhealthy,leaf spots present,The leaf shows visible brown spots indicative of disease or damage.,2339.3
+pv_grape_black_rot_4.jpg,unhealthy,74.0,9.8,8.9,7.3,unhealthy,3.64,unhealthy,disease symptoms present,The leaf shows prominent dark brown spots and necrosis characteristic of a fungal infection.,11068.8
+pv_grape_black_rot_5.jpg,unhealthy,97.5,0.6,0.7,1.2,healthy,2.92,unhealthy,leaf spots present,The leaf shows dark spots indicating potential disease.,1917.0
+pv_orange_haunglongbing_1.jpg,unhealthy,97.2,2.6,0.0,0.2,healthy,2.82,unhealthy,leaf showing yellowing,"The leaf exhibits noticeable yellowing on the right side, indicating potential stress or nutrient deficiency.",2064.6
+pv_orange_haunglongbing_2.jpg,unhealthy,60.0,0.0,33.6,6.4,unhealthy,3.25,unhealthy,leaf showing discoloration,The leaf shows noticeable yellowing and spots indicating it is not fully healthy.,2306.4
+pv_orange_haunglongbing_3.jpg,unhealthy,99.9,0.1,0.0,0.0,healthy,2.8,healthy,healthy green leaf,The visible leaf is vibrant green and appears firm with no signs of damage.,7610.1
+pv_orange_haunglongbing_4.jpg,unhealthy,99.8,0.1,0.0,0.1,healthy,2.71,unhealthy,leaf showing spots,The leaf displays visible spots and signs of discoloration.,5858.8
+pv_orange_haunglongbing_5.jpg,unhealthy,51.5,5.1,35.8,7.6,unhealthy,3.24,unhealthy,leaf showing yellowing,"The leaf exhibits noticeable yellowing and discoloration on one side, indicating potential health issues.",6782.8
+pv_potato_early_blight_1.jpg,unhealthy,88.5,1.2,0.8,9.5,unhealthy,3.48,unhealthy,leaf showing spots,"The leaf exhibits visible spotting and browning along the edges, indicating disease or damage.",6402.4
+pv_potato_early_blight_2.jpg,unhealthy,58.3,27.5,8.5,5.6,unhealthy,3.23,unhealthy,diseased or damaged,"The leaf shows significant spotting and browning, indicating potential disease or damage.",6366.5
+pv_potato_early_blight_3.jpg,unhealthy,18.7,46.9,32.1,2.3,unhealthy,3.34,unhealthy,diseased leaf,"The leaf shows severe browning, spotting, and tissue damage indicating disease.",5728.4
+pv_potato_early_blight_4.jpg,unhealthy,74.1,11.2,8.1,6.6,unhealthy,3.31,unhealthy,diseased or damaged,The leaf shows significant spotting and dark lesions across its surface.,6367.0
+pv_potato_early_blight_5.jpg,unhealthy,47.5,28.5,17.9,6.0,unhealthy,3.27,unhealthy,diseased leaf,"The leaf shows severe browning, spots, and signs of disease.",1902.6
+pv_squash_powdery_mildew_1.jpg,unhealthy,90.3,0.0,0.0,9.7,unhealthy,3.36,unhealthy,severe pest infestation,"The leaves are heavily covered in white spots, indicating pests or disease.",7536.7
+pv_squash_powdery_mildew_2.jpg,unhealthy,83.5,13.4,0.1,3.0,unhealthy,2.67,unhealthy,severe pest damage,The leaf is heavily covered in white stippling and pests.,8703.0
+pv_squash_powdery_mildew_3.jpg,unhealthy,98.1,0.4,0.1,1.3,healthy,2.79,unhealthy,pest infestation,The leaves show heavy stippling and white residue indicating spider mite damage.,9111.7
+pv_squash_powdery_mildew_4.jpg,unhealthy,94.0,0.0,0.0,5.9,unhealthy,2.75,unhealthy,diseased or pest infestation,"The leaves are covered in white spots, indicating powdery mildew or a pest problem.",3992.1
+pv_squash_powdery_mildew_5.jpg,unhealthy,98.8,0.4,0.0,0.8,healthy,2.63,unhealthy,pest infestation,The leaf is covered in white spots indicating pests.,6543.9
+pv_strawberry_leaf_scorch_1.jpg,unhealthy,94.5,3.7,0.4,1.4,unhealthy,2.59,unhealthy,leaf spots and damage,The leaf shows visible dark spots and small holes indicating disease or pest damage.,6880.8
+pv_strawberry_leaf_scorch_2.jpg,unhealthy,0.0,0.0,0.0,0.0,unhealthy,3.15,unhealthy,diseased leaf,The leaves show heavy spotting and discoloration indicative of disease.,10339.6
+pv_strawberry_leaf_scorch_3.jpg,unhealthy,40.8,18.4,38.4,2.4,unhealthy,2.83,unhealthy,diseased leaf,"The leaf shows severe browning, spotting, and discoloration indicating disease.",7132.9
+pv_strawberry_leaf_scorch_4.jpg,unhealthy,13.7,44.7,38.8,2.9,unhealthy,2.64,unhealthy,diseased or spotted,The leaves show noticeable red-brown spots and discoloration indicative of disease.,14609.5
+pv_strawberry_leaf_scorch_5.jpg,unhealthy,50.1,17.5,29.0,3.4,unhealthy,2.69,unhealthy,leaf spots and damage,"The leaf shows visible dark spots, discoloration, and holes, indicating it is diseased.",20924.1
+pv_tomato_early_blight_1.jpg,unhealthy,93.4,2.1,2.2,2.3,unhealthy,3.05,unhealthy,leaf showing damage,The leaf exhibits noticeable browning and spots along the edges.,7272.4
+pv_tomato_early_blight_2.jpg,unhealthy,94.2,0.9,3.0,1.9,unhealthy,2.83,unhealthy,leaf spots and damage,The leaf shows visible brown spots and discoloration indicating potential disease or damage.,4498.2
+pv_tomato_early_blight_3.jpg,unhealthy,98.1,0.9,0.1,0.9,healthy,2.74,unhealthy,leaf showing disease,The leaf exhibits dark spots and browning edges indicating possible disease or damage.,11276.6
+pv_tomato_early_blight_4.jpg,unhealthy,80.5,7.8,5.4,6.4,unhealthy,2.85,unhealthy,diseased leaf,"The leaf shows significant necrosis, browning, and rot.",2394.5
+pv_tomato_early_blight_5.jpg,unhealthy,86.5,2.5,2.0,9.0,unhealthy,2.94,unhealthy,leaf damage,The leaf shows visible browning and necrosis at the top tip.,6394.6
+pv_tomato_tomato_yellow_leaf_curl_virus_1.jpg,unhealthy,99.4,0.2,0.0,0.3,healthy,2.73,unhealthy,leaf curling and yellowing,"The leaf appears distorted, curled, and shows signs of yellowing indicating stress or disease.",9845.2
+pv_tomato_tomato_yellow_leaf_curl_virus_2.jpg,unhealthy,91.4,8.4,0.0,0.2,unhealthy,2.95,unhealthy,wilting leaf,The leaf appears curled and shows signs of drying and discoloration.,6752.0
+pv_tomato_tomato_yellow_leaf_curl_virus_3.jpg,unhealthy,99.4,0.1,0.1,0.4,healthy,2.85,unhealthy,leaf appears diseased,"The isolated leaf shows signs of puckering, discoloration, and potential disease.",6256.6
+pv_tomato_tomato_yellow_leaf_curl_virus_4.jpg,unhealthy,94.9,2.5,1.3,1.2,unhealthy,2.7,unhealthy,leaf showing damage,The leaf exhibits browning and discoloration at the edges indicating distress.,2765.6
+pv_tomato_tomato_yellow_leaf_curl_virus_5.jpg,unhealthy,98.4,1.2,0.0,0.4,healthy,2.77,unhealthy,leaf showing damage,"The leaf shows visible distortion, discoloration, and margin issues.",9178.4

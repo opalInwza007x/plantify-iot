@@ -1,0 +1,15 @@
+[Unit]
+Description=Plantify Pi gateway sensors (MPU6050, I2C module, rain) -> MQTT
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__DIR__
+EnvironmentFile=__DIR__/plantify.env
+ExecStart=/usr/bin/python3 -u __DIR__/pi_gateway.py --broker ${BROKER}
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+# On the Raspberry Pi:  pip install -r requirements-pi.txt
+# (Picamera2 comes with Raspberry Pi OS: sudo apt install -y python3-picamera2)
+paho-mqtt>=2.0
+pyserial              # esp32_bridge.py (ESP32 plugged into the Pi by USB)
+gpiozero
+smbus2
+opencv-python-headless
+numpy
+# only if you use a DHT11/DHT22 on the Pi:
+# adafruit-circuitpython-dht

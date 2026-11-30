@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+system/brain/data/
+*.log
+# not ours to publish: previous team's deck + course template (build_slides.py needs the template locally)
+Smart Plantify.pdf
+2110575_*.pptx
+slides/backup/

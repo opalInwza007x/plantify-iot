@@ -1,0 +1,15 @@
+[Unit]
+Description=Plantify Pi Camera -> MQTT
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__DIR__
+EnvironmentFile=__DIR__/plantify.env
+ExecStart=/usr/bin/python3 -u __DIR__/camera_publisher.py --broker ${BROKER}
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
