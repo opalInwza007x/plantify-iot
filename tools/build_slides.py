@@ -7,8 +7,11 @@ Input : 2110575_IoT_Term_Project_Presentation_Outline-*.pptx (the course templat
         evaluation/results/*             (tools/evaluate.py)
 Output: slides/Plantify_IoT_Term_Project.pptx
 
-Re-run it after connecting the real hardware (screenshots + evaluation), THEN do the manual edits
-in PowerPoint (team names, hardware photos, video link) - re-running overwrites the output file.
+Hardware photos: put phone photos in slides/photos/ with these names (.jpg/.jpeg/.png), then re-run:
+  dht11  soil  ldr  rain  water_level  camera     (slide 10, one per sensor)
+  esp32_node  pi_gateway  pump                    (slides 12, 13, 14)
+Video link: put the link in slides/video_link.txt, then re-run.
+Re-running overwrites the output file, so keep photos and the link in those files, not in PowerPoint.
 """
 import json
 import sys
@@ -17,7 +20,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 from lxml import etree
-from PIL import Image, ImageDraw, ImageFont
+import tempfile
+
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
@@ -207,6 +212,35 @@ def photo_box(slide, x, y, w, h, label):
              anchor=MSO_ANCHOR.MIDDLE)
 
 
+PHOTOS = ROOT / "slides" / "photos"
+_PHOTO_TMP = Path(tempfile.mkdtemp(prefix="plantify_photos_"))
+
+
+def hw_photo(slide, x, y, w, h, key, label):
+    """Team photo slides/photos/<key>.jpg|.jpeg|.png, rotated upright and cropped to fill the box.
+    Without the file: the dashed placeholder, naming the file to add."""
+    src = next((f for f in sorted(PHOTOS.glob(f"{key}.*")) if f.suffix.lower() in (".jpg", ".jpeg", ".png")), None)
+    if src is None:
+        photo_box(slide, x, y, w, h, f"{label}\nslides/photos/{key}.jpg")
+        return None
+    with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB")  # phone photos store their rotation in EXIF
+        iw, ih = im.size
+        if iw / ih > w / h:  # wider than the box: crop the sides
+            nw = int(ih * w / h)
+            im = im.crop(((iw - nw) // 2, 0, (iw - nw) // 2 + nw, ih))
+        else:  # taller than the box: crop top and bottom
+            nh = int(iw * h / w)
+            im = im.crop((0, (ih - nh) // 2, iw, (ih - nh) // 2 + nh))
+        im.thumbnail((int(w * 200), int(h * 200)))  # about 200 dpi keeps the deck small
+        out = _PHOTO_TMP / f"{key}.jpg"
+        im.save(out, quality=85)
+    pic = slide.shapes.add_picture(str(out), Inches(x), Inches(y), Inches(w), Inches(h))
+    pic.line.color.rgb = LINE
+    pic.line.width = Pt(0.75)
+    return pic
+
+
 def picture(slide, path: Path, x, y, w, h, align="center", border=False):
     """Insert an image scaled to fit inside the box (keeps aspect ratio)."""
     if not path.exists():
@@ -390,7 +424,7 @@ text_box(s, 0.92, 1.95, 6.0, 1.0, [
     {"text": "Problem", "bold": True, "size": 18, "color": GREEN_DARK, "after": 4},
     {"text": "Plants get too much or too little water, and sick leaves are noticed too late.", "size": 16},
 ])
-obj = [("Monitor the plant live", "temp, humidity, soil, light, rain"),
+obj = [("Monitor the plant live", "temp, humidity, soil, light, rain, water tank"),
        ("Water only when needed", "soil rule + AI, skip when raining"),
        ("Spot sick leaves early", "camera + OpenCV + Gemini → alert")]
 text_box(s, 0.92, 3.2, 6.0, 0.4, [{"text": "Objectives", "bold": True, "size": 18, "color": GREEN_DARK}])
@@ -442,7 +476,7 @@ def node(x, y, w, h, title_, sub, fill, color=INK):
 
 
 node(0.65, 2.05, 3.05, 1.15, "ESP32-S3 sensor node", "DHT11 · soil · LDR\nrelay → water pump", GREEN_TINT)
-node(0.65, 3.4, 3.05, 1.45, "Raspberry Pi 5 gateway", "rain sensor · Pi Camera\nUSB bridge for the ESP32", GREEN_TINT)
+node(0.65, 3.4, 3.05, 1.45, "Raspberry Pi 5 gateway", "rain · water level · Pi Camera\nUSB bridge for the ESP32", GREEN_TINT)
 node(4.2, 2.6, 2.2, 1.7, "Mosquitto", "MQTT broker\n9 topics", BLUE_TINT, BLUE)
 node(6.95, 3.0, 2.55, 1.85, "brain.py", "clean data\nwatering rules\nOpenCV · alerts", GREEN_TINT)
 node(6.95, 2.05, 2.55, 0.7, "Gemini API (cloud)", "plant-health AI", ORANGE_TINT, ORANGE)
@@ -479,6 +513,7 @@ table(s, 0.65, 2.2, 7.55, [
     ["Soil probe (ESP32)", "soil moisture %", "analog", "5 s"],
     ["LDR (ESP32)", "light 0–4095", "analog", "5 s"],
     ["Rain sensor (Pi)", "rain 0 / 1", "digital", "5 s"],
+    ["Water level (Pi)", "tank has water 0 / 1", "digital", "5 s"],
     ["Pi Camera", "JPEG 1280×720", "CSI", "30 s"],
     ["Dashboard", "water / photo / ask AI", "button", "on demand"],
 ], [2.15, 2.45, 1.65, 1.3], size=13, row_h=0.44, first_col_bold=True)
@@ -486,14 +521,14 @@ text_box(s, 8.5, 1.8, 4.2, 0.35, [{"text": "Outputs", "bold": True, "size": 16, 
 table(s, 8.5, 2.2, 4.2, [
     ["Output", "When"],
     ["Pump (relay)", "soil dry & no rain · AI · button"],
-    ["Alert", "sick plant · watering · too hot"],
+    ["Alert", "sick plant · empty tank · too hot"],
     ["Dashboard", "live + history"],
     ["Database", "every message"],
 ], [1.55, 2.65], size=13, header_fill=BLUE, row_h=0.62, first_col_bold=True)
 rect(s, 0.65, 6.15, 12.05, 0.8, fill=GREEN_TINT, radius=True)
 text_box(s, 0.85, 6.15, 11.7, 0.8, [{"text": "**Flow:** input → MQTT → brain.py → InfluxDB + decision → pump / alert / dashboard",
                                      "size": 15}], anchor=MSO_ANCHOR.MIDDLE)
-notes(s, "Inputs: five sensor types, the camera and dashboard buttons. Outputs: pump, alerts, dashboard, database.")
+notes(s, "Inputs: six sensor types (including the camera) and dashboard buttons. Outputs: pump, alerts, dashboard, database.")
 
 # ---- 6 14.4 Strengths / limitations
 s = S[5]
@@ -539,7 +574,9 @@ s = S[7]
 crit = [sh for sh in s.shapes if sh.has_text_frame and "Criteria" in sh.text_frame.text]
 clear_slide(s, keep_ids=[sh.shape_id for sh in crit])
 rect(s, 0.92, 1.85, 7.2, 0.75, fill=GREEN_TINT, radius=True)
-text_box(s, 1.05, 1.85, 7.0, 0.75, [{"text": "▶  Video link: (paste link here)", "size": 16,
+_vl = ROOT / "slides" / "video_link.txt"
+VIDEO = _vl.read_text(encoding="utf-8").strip() if _vl.exists() else ""
+text_box(s, 1.05, 1.85, 7.0, 0.75, [{"text": f"▶  Video: {VIDEO or '(paste link here)'}", "size": 16,
                                      "bold": True, "color": GREEN_DARK}], anchor=MSO_ANCHOR.MIDDLE)
 table(s, 0.92, 2.8, 7.2, [
     ["Time", "Scene"],
@@ -564,19 +601,21 @@ sensors = [
     ("Soil moisture", "ESP32 · analog", "Water in the soil → %"),
     ("LDR", "ESP32 · analog", "Light level"),
     ("Rain sensor", "Raspberry Pi · digital", "Rain → skip watering"),
+    ("Water level", "Raspberry Pi · digital", "Tank empty → no pumping"),
     ("Pi Camera 3", "Raspberry Pi · CSI", "Leaf photos for AI"),
 ]
+PHOTO_KEYS = ["dht11", "soil", "ldr", "rain", "water_level", "camera"]
 for i, (name, where, desc) in enumerate(sensors):
-    x = 0.65 + (i % 3) * 4.1 + (2.05 if i >= 3 else 0)  # 3 on top, 2 centred below
+    x = 0.65 + (i % 3) * 4.1  # 3 on top, 3 below
     y = 1.85 + (i // 3) * 2.7
     rect(s, x, y, 3.95, 2.55, fill=GREY_TINT, radius=True)
-    photo_box(s, x + 0.15, y + 0.15, 1.5, 2.25, "photo")
+    hw_photo(s, x + 0.15, y + 0.15, 1.5, 2.25, PHOTO_KEYS[i], "photo")
     text_box(s, x + 1.8, y + 0.15, 2.05, 2.3, [
         {"text": name, "bold": True, "size": 17, "after": 3},
         {"text": where, "size": 12, "color": GREEN, "bold": True, "after": 6},
         {"text": desc, "size": 14, "color": MUTED},
     ])
-notes(s, "Five sensor types: DHT11, soil and LDR on the ESP32; rain sensor and camera on the Pi.")
+notes(s, "Six sensor types: DHT11, soil and LDR on the ESP32; rain, water level and camera on the Pi.")
 
 # ---- 11 item 2: I2C (no I2C sensor on the current hardware)
 s = S[10]
@@ -603,11 +642,11 @@ text_box(s, 0.92, 1.9, 6.0, 2.6, bullets([
     "**DHT11**, **soil**, **LDR** + pump **relay**",
     "JSON every 5 s over **USB** → Pi → MQTT",
 ], 17, 12))
-code_box(s, 0.92, 4.35, 6.0, 1.25, 'plantify/sensor/node1\n{"temp": 28.1, "humidity": 70.2,\n "soil_raw": 2100, "light": 1500}',
+code_box(s, 0.92, 4.35, 6.0, 1.25, 'plantify/sensor/node1\n{"temp": 25.9, "humidity": 46.0,\n "soil_raw": 2419, "light": 647}',
          size=13)
 card(s, 0.92, 5.85, 6.0, 1.3, "Wiring", "DHT11 GPIO7 · soil GPIO5 · LDR GPIO4 · relay GPIO10 · USB → Pi",
      size=13, title_size=14)
-photo_box(s, 7.2, 1.85, 5.42, 5.3, "Photo of the ESP32 sensor node")
+hw_photo(s, 7.2, 1.85, 5.42, 5.3, "esp32_node", "Photo of the ESP32 sensor node")
 notes(s, "The ESP32 reads three sensors and sends them every 5 seconds over USB to the Pi.")
 
 # ---- 13 item 4: gateway
@@ -615,25 +654,25 @@ s = S[12]
 clear_slide(s)
 text_box(s, 0.92, 1.9, 6.0, 2.6, bullets([
     "**Raspberry Pi 5** gateway",
-    "Own sensors: **rain** (digital) + **Pi Camera** (CSI)",
+    "Own sensors: **rain** + **water level** (digital) + **Pi Camera** (CSI)",
     "Bridges the ESP32 (USB) ↔ MQTT",
 ], 17, 12))
-code_box(s, 0.92, 4.35, 6.0, 1.25, 'plantify/sensor/gateway  {"rain": 0}\nplantify/camera/image    JPEG photo', size=13)
-card(s, 0.92, 5.85, 6.0, 1.3, "Wiring", "rain DO → GPIO27 · camera → CAM port · ESP32 → USB",
+code_box(s, 0.92, 4.35, 6.0, 1.25, 'plantify/sensor/gateway  {"rain": 0, "tank_water": 1}\nplantify/camera/image    JPEG photo', size=13)
+card(s, 0.92, 5.85, 6.0, 1.3, "Wiring", "rain DO → GPIO27 · tank S → GPIO17 · camera → CAM port · ESP32 → USB",
      size=13, title_size=14)
-photo_box(s, 7.2, 1.85, 5.42, 5.3, "Photo of the Raspberry Pi gateway")
-notes(s, "The Pi is the gateway: its own rain sensor and camera, and it bridges the ESP32 to MQTT.")
+hw_photo(s, 7.2, 1.85, 5.42, 5.3, "pi_gateway", "Photo of the Raspberry Pi gateway")
+notes(s, "The Pi is the gateway: its own rain and water level sensors and camera, and it bridges the ESP32 to MQTT.")
 
 # ---- 14 item 5: actuator
 s = S[13]
 clear_slide(s)
 text_box(s, 0.92, 1.9, 7.8, 3.4, bullets([
     "**Water pump** via **relay** on the ESP32",
-    "MQTT **plantify/cmd/pump** {\"on\": true, \"seconds\": 3}",
+    "MQTT **plantify/cmd/pump** {\"on\": true, \"seconds\": 1}",
     "On when: soil dry & no rain · AI says dry · **Water now** button",
-    "Safety: max 20 s, 5-min cooldown",
+    "Safety: max 20 s, 5-min cooldown, not when the tank is empty",
 ], 16, 10))
-photo_box(s, 9.0, 1.85, 3.7, 3.0, "Photo: pump + relay")
+hw_photo(s, 9.0, 1.85, 3.7, 3.0, "pump", "Photo: pump + relay")
 chain = [("Decision", "rule / AI / button"), ("MQTT", "cmd/pump"),
          ("Pi → USB", "\"PUMP 1\""), ("ESP32 relay", "pump ON 1 s")]
 for i, (t_, b_) in enumerate(chain):
@@ -813,7 +852,7 @@ clear_slide(s)
 table(s, 0.65, 1.98, 12.05, [
     ["Topic", "Source → receiver", "Purpose"],
     ["plantify/sensor/node1", "ESP32 → Pi → server", "temp, humidity, soil, light"],
-    ["plantify/sensor/gateway", "Raspberry Pi → server", "rain sensor"],
+    ["plantify/sensor/gateway", "Raspberry Pi → server", "rain + water tank"],
     ["plantify/camera/image", "Pi Camera → server", "photo for OpenCV + Gemini"],
     ["plantify/vision", "server (AI) → dashboard", "plant-health verdict"],
     ["plantify/cmd/pump", "server / button → ESP32", "pump on for N s"],
@@ -849,7 +888,7 @@ s = S[24]
 clear_slide(s)
 table(s, 0.65, 1.95, 7.0, [
     ["Measurement", "Fields", "Written when"],
-    ["sensors", "temp, humidity, soil, light, rain", "every reading"],
+    ["sensors", "temp, humidity, soil, light, rain, tank", "every reading"],
     ["vision", "green %, status, AI verdict", "every photo"],
     ["watering", "seconds, reason", "each watering"],
     ["pump", "on 1 / 0", "pump change"],
@@ -869,7 +908,7 @@ s = S[25]
 clear_slide(s)
 picture(s, ASSETS / "dashboard.png", 0.65, 1.8, 6.9, 5.45, align="left", border=True)
 text_box(s, 7.8, 1.85, 4.9, 5.4, bullets([
-    "**Live tiles** (5 s): temp, humidity, soil, light, rain, pump, health",
+    "**Live tiles** (5 s): temp, humidity, soil, light, rain, tank, pump, health",
     "**Camera panel:** photo + AI verdict + buttons",
     "**History charts:** any time range",
     "**Logs:** alerts, watering, devices",
