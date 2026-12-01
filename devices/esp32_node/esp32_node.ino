@@ -12,6 +12,7 @@
     3V3    -> VCC of DHT11, soil, LDR
     GPIO4  -> LDR S
     GPIO5  -> soil moisture AO
+    GPIO6  -> water level sensor S   (its + on 3V3, NOT 5V: the signal must stay below 3.3 V)
     GPIO7  -> DHT11 DATA
     GPIO10 -> relay S / IN          relay + -> 5V pin
     (Rain sensor, MPU6050 and the purple I2C module are on the Raspberry Pi -> pi_gateway.py,
@@ -22,7 +23,7 @@
     Pump:  pump supply + -> relay COM,  relay NO -> pump +,  pump - -> pump supply -   (NOT from the ESP32/Pi)
 
   Serial lines (115200 baud) - what the Pi bridge reads/writes:
-    ESP32 -> Pi   {"temp":28.1,"humidity":70,"soil_raw":2100,"light":1500}  every 5 s
+    ESP32 -> Pi   {"temp":28.1,"humidity":70,"soil_raw":2100,"water_raw":900,"light":1500}  every 5 s
                   PUMP ON / PUMP OFF     whenever the relay changes
                   # ...                  log text
     Pi -> ESP32   PUMP 3                 relay on for 3 s (max MAX_PUMP_SECONDS)
@@ -50,8 +51,10 @@ const unsigned long SEND_EVERY_MS = 5000;
 #define DHT_TYPE   DHT11
 #define USE_SOIL
 #define SOIL_PIN   5
+#define USE_WATER                   // water level sensor in the pump's water tank (S/+/- board)
+#define WATER_PIN  6                 // dry ~0, deeper in water = higher. Server converts to % (calibrate in .env)
 // #define USE_RAIN                // rain sensor is wired to the Raspberry Pi now (pi_gateway.py)
-#define RAIN_PIN   6
+#define RAIN_PIN   1                 // (GPIO6 is the water level sensor now)
 #define RAIN_WET_BELOW 3000          // rain AO: dry plate ~4095, wetter = lower. Below this -> "rain":1
 #define USE_LDR
 #define LDR_PIN    4
@@ -334,6 +337,9 @@ void loop() {
 #endif
 #ifdef USE_SOIL
   addField(json, sizeof(json), "soil_raw", analogRead(SOIL_PIN), 0);  // server converts to % (calibrate in .env)
+#endif
+#ifdef USE_WATER
+  addField(json, sizeof(json), "water_raw", analogRead(WATER_PIN), 0);  // server converts to water_level %
 #endif
 #ifdef USE_RAIN
   int rainRaw = analogRead(RAIN_PIN);

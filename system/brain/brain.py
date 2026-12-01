@@ -49,6 +49,14 @@ def soil_percent(raw: float) -> float:
     return round(max(0.0, min(100.0, (config.SOIL_RAW_DRY - raw) / span * 100)), 1)
 
 
+def water_percent(raw: float) -> float:
+    """Water level boards read LOW when dry and HIGHER the deeper they are in water."""
+    span = config.WATER_RAW_FULL - config.WATER_RAW_EMPTY
+    if span == 0:
+        return 0.0
+    return round(max(0.0, min(100.0, (raw - config.WATER_RAW_EMPTY) / span * 100)), 1)
+
+
 def clean_values(data: dict) -> dict:
     """Keep every number (bools -> 0/1, nested dicts flattened), rename aliases, convert soil."""
     flat: dict = {}
@@ -83,6 +91,8 @@ def clean_values(data: dict) -> dict:
         flat["soil_raw"] = flat.pop("soil")
     if "soil_raw" in flat and "soil" not in flat:
         flat["soil"] = soil_percent(flat["soil_raw"])
+    if "water_raw" in flat and "water_level" not in flat:
+        flat["water_level"] = water_percent(flat["water_raw"])
     return flat
 
 
@@ -147,7 +157,8 @@ class Brain:
         s = self.snapshot()
         parts = []
         for key, label, unit in (("temp", "Temp", "°C"), ("humidity", "Humidity", "%"), ("soil", "Soil", "%"),
-                                 ("light", "Light", ""), ("lux", "Light", " lux")):
+                                 ("light", "Light", ""), ("lux", "Light", " lux"),
+                                 ("water_level", "Water tank", "%")):
             if key in s:
                 parts.append(f"{label}: {s[key]:.1f}{unit}")
         if "rain" in s:
@@ -157,8 +168,16 @@ class Brain:
         return "\n".join(parts) or "(no sensor data yet)"
 
     # ------------------------------------------------------------------ actions
+    def tank_low(self) -> bool:
+        level = self.snapshot().get("water_level")
+        return level is not None and level < config.WATER_LOW
+
     def water(self, reason: str, source: str, force: bool = False) -> bool:
         now = time.time()
+        if not force and self.tank_low():  # automatic watering only: the pump must not run dry
+            if alerts.gate("skip-tank", 600):
+                self.event(f"Wanted to water ({reason}) but the water tank is empty - skipped")
+            return False
         with self.lock:
             if not force and now - self.last_water < config.PUMP_COOLDOWN:
                 return False
@@ -230,6 +249,9 @@ class Brain:
                     self.event(f"Soil {soil:.0f}% is low but it is raining - not watering")
             else:
                 self.water(f"Soil {soil:.1f}% < {config.SOIL_LOW:.0f}%", "soil-rule")
+        level = values.get("water_level")
+        if level is not None and level < config.WATER_LOW:
+            self.alert("warning", f"Water tank is almost empty ({level:.0f}%) - please refill it", key="tank-low")
         temp = values.get("temp")
         if temp is not None and temp > config.TEMP_HIGH:
             self.alert("warning", f"Temperature {temp:.1f}°C is above {config.TEMP_HIGH:.0f}°C", key="temp-high")

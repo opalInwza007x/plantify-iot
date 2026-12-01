@@ -1,7 +1,7 @@
 """Fritzing-style wiring picture (realistic parts + coloured wires) -> docs/wiring_breadboard.png
 
 Same pins as everywhere else:
-  ESP32-S3: DHT11 DATA->GPIO4, soil AO->GPIO5, LDR S->GPIO7, relay S->GPIO10, relay +->5Vin, VCCs->3V3, GNDs->GND
+  ESP32-S3: DHT11 DATA->GPIO7, soil AO->GPIO5, LDR S->GPIO4, relay S->GPIO10, relay +->5Vin, VCCs->3V3, GNDs->GND
   Pi 5:     MPU6050 + purple I2C -> pins 1 (3V3) / 3 (SDA) / 5 (SCL) / 9 (GND), MPU AD0->GND,
             rain board VCC->17 (3V3), GND->14, DO->13 (GPIO27), camera -> CAM port, ESP32 -> USB.
 """
@@ -168,12 +168,12 @@ wire([(BGND, 285), (BGND, 960), (BGND, py(22)), (LP, py(22))], "black")
 for yy in (DHT["−"], SOIL["GND"], LDR["−"], REL["−"]):
     wire([(MX, yy), (BGND, yy)], "black")
     dot(BGND, yy, "black")
-wire([(MX, DHT["DATA"]), (560, DHT["DATA"]), (560, py(4)), (LP, py(4))], "yellow")
+wire([(MX, DHT["DATA"]), (560, DHT["DATA"]), (560, py(7)), (LP, py(7))], "yellow")
 wire([(MX, SOIL["AO"]), (540, SOIL["AO"]), (540, py(5)), (LP, py(5))], "brown")
-wire([(MX, LDR["S"]), (580, LDR["S"]), (580, py(7)), (LP, py(7))], "purple")
+wire([(MX, LDR["S"]), (580, LDR["S"]), (580, py(4)), (LP, py(4))], "purple")
 wire([(MX, REL["S"]), (600, REL["S"]), (600, py(16)), (LP, py(16))], "green")
 wire([(MX, REL["+"]), (620, REL["+"]), (620, py(21)), (LP, py(21))], "orange")
-for i, c in ((1, "red"), (4, "yellow"), (5, "brown"), (7, "purple"), (16, "green"), (21, "orange"), (22, "black")):
+for i, c in ((1, "red"), (4, "purple"), (5, "brown"), (7, "yellow"), (16, "green"), (21, "orange"), (22, "black")):
     ax.add_patch(Circle((LP, py(i)), 8, fc="none", ec=C[c], lw=2.5, zorder=6))
 
 # =============================================================================== Raspberry Pi 5
@@ -283,7 +283,7 @@ txt(2190, 860, "Wi-Fi\n↓\nlaptop\nserver\n(MQTT)", size=12, color="#1864ab", w
 lx, ly = 40, 1230
 rr(lx, ly, lx + 600, ly + 200, "#f8f9fa", ec="#ced4da", r=10, z=1)
 legend = [("red", "3.3 V  (VCC / + / VDD)"), ("orange", "5 V  (relay + only)"), ("black", "GND  (− )"),
-          ("yellow", "DHT11 data → GPIO4"), ("brown", "soil AO → GPIO5"), ("purple", "LDR S → GPIO7"),
+          ("yellow", "DHT11 data → GPIO7"), ("brown", "soil AO → GPIO5"), ("purple", "LDR S → GPIO4"),
           ("green", "relay S → GPIO10  /  I2C SDA"), ("cyan", "I2C SCL"), ("blue", "rain DO → Pi GPIO27")]
 for j, (c, s) in enumerate(legend):
     cx, cy = lx + 20 + (j // 5) * 300, ly + 30 + (j % 5) * 34

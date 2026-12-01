@@ -86,8 +86,8 @@ wire([(1041, 340), (1010, 340), (1010, 194), (990, 194)], "red")          # 3V3 
 wire([(1041, 450), (1000, 450), (1000, 216), (980, 216)], "black")        # GND -> - rail
 ax.add_patch(Circle((990, 194), 7, fc=C["red"], ec="white", zorder=6))
 ax.add_patch(Circle((980, 216), 7, fc=C["black"], ec="white", zorder=6))
-sensors = [("DHT11", 760, "#4dabf7", "yellow", 370), ("Soil", 850, "#1864ab", "brown", 395),
-           ("LDR", 940, "#212529", "purple", 420)]
+sensors = [("DHT11", 760, "#4dabf7", "yellow", 420), ("Soil", 850, "#1864ab", "brown", 395),
+           ("LDR", 940, "#212529", "purple", 370)]
 for name, x, col, sc, gy in sensors:
     rr(x - 38, 560, x + 38, 640, col, ec="#111", z=3)
     t(x, 600, name, 11, "white", "bold", z=4)

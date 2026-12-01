@@ -60,13 +60,13 @@ for x, lab in ((bx0 + 0.6, "COM"), (bx0 + 1.8, "USB")):
     ax.text(x + 0.25, by + 0.22, lab, color="white", fontsize=8, ha="center", fontweight="bold")
 
 MODULES = [  # name, colour, pins [(label, kind, target)]   kind: sig | pwr | none
-    ("DHT11 (temp + humidity)", "#5aa9e6", [("+ / VCC", "pwr", "3V3"), ("DATA / S", "sig", "4"), ("− / GND", "pwr", "GND")]),
+    ("DHT11 (temp + humidity)", "#5aa9e6", [("+ / VCC", "pwr", "3V3"), ("DATA / S", "sig", "7"), ("− / GND", "pwr", "GND")]),
     ("Soil moisture board", "#b08a55", [("VCC", "pwr", "3V3"), ("GND", "pwr", "GND"), ("AO", "sig", "5"), ("DO", "none", "not used")]),
-    ("LDR light module", "#8a6fc4", [("S", "sig", "7"), ("+", "pwr", "3V3"), ("−", "pwr", "GND")]),
+    ("LDR light module", "#8a6fc4", [("S", "sig", "4"), ("+", "pwr", "3V3"), ("−", "pwr", "GND")]),
     ("Relay SONGLE 5 V  (pump)", "#2f7fc1", [("S / IN", "sig", "10"), ("+", "pwr", "5V"), ("−", "pwr", "GND")]),
     ("PIR HC-SR501 (optional)", "#9aa0a6", [("VCC", "pwr", "5V"), ("OUT", "sig", "11"), ("GND", "pwr", "GND")]),
 ]
-WIRE = {"4": "#e0a800", "5": "#8b5a2b", "7": "#8e44ad", "10": "#d62728", "11": "#7f7f7f"}
+WIRE = {"4": "#8e44ad", "5": "#8b5a2b", "7": "#e0a800", "10": "#d62728", "11": "#7f7f7f"}
 mx0, mx1, pstep, gap = 0.1, 3.0, 0.27, 0.25
 y = 10.4
 src = []

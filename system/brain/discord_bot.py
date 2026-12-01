@@ -26,6 +26,7 @@ LABELS = (
     ("light", "☀️ Light (LDR)", "", 0),
     ("lux", "☀️ Light", " lux", 0),
     ("tilt", "📐 Pot tilt", "°", 0),
+    ("water_level", "🪣 Water tank", " %", 0),
 )
 STALE_AFTER = 30  # seconds without a message -> the device is shown as silent
 
@@ -67,6 +68,9 @@ def status_text(brain) -> tuple[str, bool]:
                 ok = False
             else:
                 line += f"  (waters below {config.SOIL_LOW:.0f} %)"
+        if key == "water_level" and snap[key] < config.WATER_LOW:
+            line += "  ⚠️ refill the tank (auto-watering is skipped)"
+            ok = False
         if key == "temp" and snap[key] > config.TEMP_HIGH:
             line += "  ⚠️ too hot"
             ok = False

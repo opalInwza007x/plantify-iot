@@ -605,7 +605,7 @@ text_box(s, 0.92, 1.9, 6.0, 2.6, bullets([
 ], 17, 12))
 code_box(s, 0.92, 4.35, 6.0, 1.25, 'plantify/sensor/node1\n{"temp": 28.1, "humidity": 70.2,\n "soil_raw": 2100, "light": 1500}',
          size=13)
-card(s, 0.92, 5.85, 6.0, 1.3, "Wiring", "DHT11 GPIO4 · soil GPIO5 · LDR GPIO7 · relay GPIO10 · USB → Pi",
+card(s, 0.92, 5.85, 6.0, 1.3, "Wiring", "DHT11 GPIO7 · soil GPIO5 · LDR GPIO4 · relay GPIO10 · USB → Pi",
      size=13, title_size=14)
 photo_box(s, 7.2, 1.85, 5.42, 5.3, "Photo of the ESP32 sensor node")
 notes(s, "The ESP32 reads three sensors and sends them every 5 seconds over USB to the Pi.")

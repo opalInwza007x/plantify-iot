@@ -71,9 +71,9 @@ def esp32():
 
     rows = [  # (n, pin index, colour, pin name, text)
         (1, 1, "red", "3V3", "→  one wire to the breadboard RED (+) rail"),
-        (2, 4, "yellow", "GPIO4", "←  DHT11  DATA  (may be printed S or OUT)"),
+        (2, 4, "purple", "GPIO4", "←  LDR light module  S"),
         (3, 5, "brown", "GPIO5", "←  Soil moisture board  AO"),
-        (4, 7, "purple", "GPIO7", "←  LDR light module  S"),
+        (4, 7, "yellow", "GPIO7", "←  DHT11  DATA  (may be printed S or OUT)"),
         (5, 16, "green", "GPIO10", "←  Relay  S  /  IN"),
         (6, 17, "gray", "GPIO11", "←  PIR  OUT   (optional, skip if no PIR)"),
         (7, 21, "orange", "5Vin", "→  Relay  +   (direct wire, NOT the red rail)"),

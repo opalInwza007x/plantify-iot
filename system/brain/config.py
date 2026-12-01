@@ -76,6 +76,9 @@ TEMP_HIGH = _num("TEMP_HIGH", 38)
 TILT_ALERT = _num("TILT_ALERT", 30)  # MPU6050: alert when the pot moved more than this (degrees)
 SOIL_RAW_DRY = _num("SOIL_RAW_DRY", 3200)
 SOIL_RAW_WET = _num("SOIL_RAW_WET", 1300)
+WATER_RAW_EMPTY = _num("WATER_RAW_EMPTY", 100)   # water level sensor (ESP32 "water_raw") out of the water
+WATER_RAW_FULL = _num("WATER_RAW_FULL", 2000)    # ... and in water up to its top line
+WATER_LOW = _num("WATER_LOW", 20)                # tank % : below this -> "refill" alert, no automatic watering
 MOTION_CAPTURE_COOLDOWN = _num("MOTION_CAPTURE_COOLDOWN", 20)
 MAX_SAVED_CAPTURES = int(_num("MAX_SAVED_CAPTURES", 500))
 

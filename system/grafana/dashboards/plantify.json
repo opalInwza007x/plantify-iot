@@ -422,7 +422,7 @@
     {
       "id": 6,
       "type": "stat",
-      "title": "Pot tilt",
+      "title": "Water tank",
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb"
@@ -440,16 +440,16 @@
             "type": "influxdb",
             "uid": "influxdb"
           },
-          "query": "SELECT last(\"tilt\") FROM \"sensors\" WHERE $timeFilter",
+          "query": "SELECT last(\"water_level\") FROM \"sensors\" WHERE $timeFilter",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "alias": "Tilt"
+          "alias": "Tank"
         }
       ],
-      "description": "MPU6050 on the Pi: degrees moved since start. Over 30 = alert",
+      "description": "Water level sensor in the pump's tank (ESP32 GPIO6). Below 20% = refill alert, no auto-watering",
       "fieldConfig": {
         "defaults": {
-          "unit": "degree",
+          "unit": "percent",
           "decimals": 0,
           "noValue": "\u2013",
           "thresholds": {
@@ -457,11 +457,11 @@
             "steps": [
               {
                 "value": null,
-                "color": "green"
+                "color": "red"
               },
               {
-                "value": 30,
-                "color": "red"
+                "value": 20,
+                "color": "green"
               }
             ]
           },
@@ -1162,7 +1162,7 @@
     {
       "id": 14,
       "type": "timeseries",
-      "title": "Rain & pot tilt",
+      "title": "Rain & water tank",
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb"
@@ -1191,10 +1191,10 @@
             "type": "influxdb",
             "uid": "influxdb"
           },
-          "query": "SELECT max(\"tilt\") FROM \"sensors\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
+          "query": "SELECT mean(\"water_level\") FROM \"sensors\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "alias": "Tilt"
+          "alias": "Tank %"
         }
       ],
       "description": "",
@@ -1244,7 +1244,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Tilt"
+              "options": "Tank %"
             },
             "properties": [
               {
@@ -1256,7 +1256,7 @@
               },
               {
                 "id": "unit",
-                "value": "degree"
+                "value": "percent"
               },
               {
                 "id": "custom.axisPlacement",
