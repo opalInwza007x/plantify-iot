@@ -12,7 +12,6 @@
     3V3    -> VCC of DHT11, soil, LDR
     GPIO4  -> LDR S
     GPIO5  -> soil moisture AO
-    GPIO6  -> water level sensor S   (its + on 3V3, NOT 5V: the signal must stay below 3.3 V)
     GPIO7  -> DHT11 DATA
     GPIO10 -> relay S / IN          relay + -> 5V pin
     (Rain sensor, MPU6050 and the purple I2C module are on the Raspberry Pi -> pi_gateway.py,
@@ -51,7 +50,7 @@ const unsigned long SEND_EVERY_MS = 5000;
 #define DHT_TYPE   DHT11
 #define USE_SOIL
 #define SOIL_PIN   5
-#define USE_WATER                   // water level sensor in the pump's water tank (S/+/- board)
+// #define USE_WATER                // water level sensor: it is on the Raspberry Pi now (pi_gateway.py, GPIO17)
 #define WATER_PIN  6                 // dry ~0, deeper in water = higher. Server converts to % (calibrate in .env)
 // #define USE_RAIN                // rain sensor is wired to the Raspberry Pi now (pi_gateway.py)
 #define RAIN_PIN   1                 // (GPIO6 is the water level sensor now)

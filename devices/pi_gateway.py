@@ -8,6 +8,7 @@ Pump       only if RELAY_PIN is set: listens plantify/cmd/pump, publishes planti
 Wiring on the Pi 40-pin header (current plan):
   MPU6050 + purple I2C module:  VCC -> pin 1 (3V3)   GND -> pin 9   SDA -> pin 3 (GPIO2)   SCL -> pin 5 (GPIO3)
   Rain sensor board:            VCC -> pin 17 (3V3!) GND -> pin 14  DO  -> pin 13 (GPIO27)   (AO not used: the Pi has no ADC)
+  Water level sensor (tank):    +   -> pin 1 (3V3!)  -   -> pin 9   S   -> pin 11 (GPIO17)   (read as 0/1: 1 = touches water)
 
 On the Pi:   python3 pi_gateway.py --broker 192.168.1.10      (needs: paho-mqtt gpiozero smbus2, I2C enabled)
              python3 pi_gateway.py --scan                       only list the I2C addresses that answer
@@ -30,9 +31,10 @@ import time
 # digital options: "pull": "up" | "down" (what the pin reads when nothing is connected), "invert": True = LOW means 1
 SENSORS = [
     {"name": "rain", "kind": "digital", "pin": 27, "pull": "up", "invert": True},  # rain board DO: LOW = wet
+    {"name": "tank_water", "kind": "digital", "pin": 17, "pull": "down"},          # water level S: HIGH = in water
     {"name": "tilt", "kind": "mpu6050", "address": 0x68},                         # degrees moved from start position
     {"name": "aht", "kind": "aht20", "address": 0x38},                            # purple module, if it is an AHT20
-    # {"name": "motion", "kind": "digital", "pin": 17, "pull": "down"},           # HC-SR501 PIR: HIGH = motion
+    # {"name": "motion", "kind": "digital", "pin": 22, "pull": "down"},           # HC-SR501 PIR: HIGH = motion
     # {"name": "lux", "kind": "bh1750", "address": 0x23},                         # BH1750 light sensor
     # {"name": "soil_raw", "kind": "ads1115", "address": 0x48, "channel": 0},     # analog probe via ADS1115
 ]
@@ -316,7 +318,7 @@ def main():
     try:
         while True:
             values = sensors.read()
-            events = {k: values[k] for k in ("motion", "rain") if k in values}
+            events = {k: values[k] for k in ("motion", "rain", "tank_water") if k in values}
             changed = events != last_events
             if values and (time.time() - last_sent >= args.interval or changed):
                 client.publish(f"plantify/sensor/{args.device}", json.dumps(values))

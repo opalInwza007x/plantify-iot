@@ -93,6 +93,8 @@ def clean_values(data: dict) -> dict:
         flat["soil"] = soil_percent(flat["soil_raw"])
     if "water_raw" in flat and "water_level" not in flat:
         flat["water_level"] = water_percent(flat["water_raw"])
+    if "tank_water" in flat and "water_level" not in flat:  # Pi reads the tank sensor as 0/1 (no ADC)
+        flat["water_level"] = 100.0 if flat["tank_water"] >= 0.5 else 0.0
     return flat
 
 
