@@ -161,7 +161,11 @@ ps = [ln.replace("0.0.0.0:", "").replace(", [::]:", ", ") for ln in ps]
 terminal_png("docker compose ps", ["$ docker compose up -d --build", "$ docker compose ps"] + ps, OUT / "docker_ps.png", 120)
 
 # 3) InfluxDB historical query (time-series database)
-q = 'SELECT mean("soil") AS soil, mean("temp") AS temp, mean("humidity") AS hum FROM "sensors" WHERE time > now() - 6h GROUP BY time(30m)'
+# same window as the dashboard (--range), split into about 12 rows: now-6h -> 30m rows, now-12m -> 1m rows
+_n, _u = int(args.range[4:-1]), args.range[-1]
+_secs = _n * {"m": 60, "h": 3600, "d": 86400}[_u]
+win, group = f"{_n}{_u}", f"{max(1, _secs // 12 // 60)}m"
+q = f'SELECT mean("soil") AS soil, mean("temp") AS temp, mean("humidity") AS hum FROM "sensors" WHERE time > now() - {win} GROUP BY time({group})'
 try:
     data = json.loads(urllib.request.urlopen("http://localhost:8086/query?" + urllib.parse.urlencode(
         {"db": "plantify", "q": q, "epoch": "s"}), timeout=10).read())
@@ -175,7 +179,7 @@ except Exception as e:
 terminal_png("InfluxDB - historical query (InfluxQL)",
              ["> SHOW MEASUREMENTS", "  sensors, vision, watering, pump, alerts, device_status",
               '> SELECT mean("soil"), mean("temp"), mean("humidity") FROM "sensors"',
-              "  WHERE time > now() - 6h GROUP BY time(30m)", ""] + body,
+              f"  WHERE time > now() - {win} GROUP BY time({group})", ""] + body,
              OUT / "influx_query.png", 72)
 
 # 4) Grafana dashboard and the live camera page
