@@ -68,9 +68,12 @@ def status_text(brain) -> tuple[str, bool]:
                 ok = False
             else:
                 line += f"  (waters below {config.SOIL_LOW:.0f} %)"
-        if key == "water_level" and snap[key] < config.WATER_LOW:
-            line += "  ⚠️ refill the tank (auto-watering is skipped)"
-            ok = False
+        if key == "water_level":
+            if snap[key] < config.WATER_LOW:
+                line = f"{label}: **EMPTY**  ⚠️ refill the tank (auto-watering is skipped)"
+                ok = False
+            else:
+                line = f"{label}: **has water**"
         if key == "temp" and snap[key] > config.TEMP_HIGH:
             line += "  ⚠️ too hot"
             ok = False

@@ -159,12 +159,13 @@ class Brain:
         s = self.snapshot()
         parts = []
         for key, label, unit in (("temp", "Temp", "°C"), ("humidity", "Humidity", "%"), ("soil", "Soil", "%"),
-                                 ("light", "Light", ""), ("lux", "Light", " lux"),
-                                 ("water_level", "Water tank", "%")):
+                                 ("light", "Light", ""), ("lux", "Light", " lux")):
             if key in s:
                 parts.append(f"{label}: {s[key]:.1f}{unit}")
         if "rain" in s:
             parts.append(f"Rain: {'yes' if self.raining(s) else 'no'}")
+        if "water_level" in s:
+            parts.append(f"Water tank: {'EMPTY' if s['water_level'] < config.WATER_LOW else 'has water'}")
         if "motion" in s:
             parts.append(f"Motion: {'yes' if s['motion'] >= 0.5 else 'no'}")
         return "\n".join(parts) or "(no sensor data yet)"

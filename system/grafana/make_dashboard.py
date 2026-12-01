@@ -82,8 +82,9 @@ panels = [
     stat("Rain", 12, [q(f'SELECT last("rain") {S}', "Rain")], decimals=0,
          mappings=ranges((0, 0.49, "Dry", "green"), (0.5, 1, "Raining", "blue"))),
     stat("Water tank", 15, [q(f'SELECT last("water_level") {S}', "Tank")], "percent", 0,
-         steps=thresholds((None, "red"), (20, "green")),
-         desc="Water level sensor in the pump's tank (ESP32 GPIO6). Below 20% = refill alert, no auto-watering"),
+         mappings=ranges((0, 19.99, "Empty", "red"), (20, 100, "Has water", "green")),
+         desc="Water level sensor in the pump's tank, read by the Pi (GPIO17) as yes/no. "
+              "Empty = refill alert and no automatic watering"),
     stat("Pump", 18, [q('SELECT last("on") FROM "pump" WHERE $timeFilter', "Pump")], decimals=0,
          mappings=ranges((0, 0.49, "OFF", "text"), (0.5, 1, "ON", "blue"))),
     stat("Plant health", 21, [q('SELECT last("cv_healthy") FROM "vision" WHERE $timeFilter', "OpenCV", "A"),
@@ -124,7 +125,7 @@ panels = [
                              override("brown %", ("color", {"mode": "fixed", "fixedColor": "#8a5a2b"}))]),
     timeseries("Rain & water tank", 16, 18, 8, 7, [
         q(f'SELECT max("rain") {S} GROUP BY time($__interval) fill(null)', "Rain", "A"),
-        q(f'SELECT mean("water_level") {S} GROUP BY time($__interval) fill(null)', "Tank %", "B"),
+        q(f'SELECT last("water_level") {S} GROUP BY time($__interval) fill(null)', "Tank %", "B"),
     ], draw="line", overrides=[override("Rain", ("color", {"mode": "fixed", "fixedColor": "blue"})),
                                override("Tank %", ("color", {"mode": "fixed", "fixedColor": "orange"}),
                                         ("unit", "percent"), ("custom.axisPlacement", "right"))]),

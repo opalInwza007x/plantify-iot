@@ -446,7 +446,7 @@
           "alias": "Tank"
         }
       ],
-      "description": "Water level sensor in the pump's tank (ESP32 GPIO6). Below 20% = refill alert, no auto-watering",
+      "description": "Water level sensor in the pump's tank, read by the Pi (GPIO17) as yes/no. Empty = refill alert and no automatic watering",
       "fieldConfig": {
         "defaults": {
           "unit": "percent",
@@ -457,15 +457,34 @@
             "steps": [
               {
                 "value": null,
-                "color": "red"
-              },
-              {
-                "value": 20,
                 "color": "green"
               }
             ]
           },
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 0,
+                "to": 19.99,
+                "result": {
+                  "text": "Empty",
+                  "color": "red"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 20,
+                "to": 100,
+                "result": {
+                  "text": "Has water",
+                  "color": "green"
+                }
+              }
+            }
+          ],
           "color": {
             "mode": "thresholds"
           }
@@ -1191,7 +1210,7 @@
             "type": "influxdb",
             "uid": "influxdb"
           },
-          "query": "SELECT mean(\"water_level\") FROM \"sensors\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
+          "query": "SELECT last(\"water_level\") FROM \"sensors\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
           "rawQuery": true,
           "resultFormat": "time_series",
           "alias": "Tank %"
