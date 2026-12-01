@@ -20,6 +20,7 @@ import paho.mqtt.client as mqtt
 
 import alerts
 import config
+import discord_bot
 import vision
 import web
 from influx import Influx
@@ -448,9 +449,11 @@ class Brain:
             log.warning("InfluxDB not reachable - continuing, writes will be retried per message")
         threading.Thread(target=self.vision_loop, daemon=True, name="vision").start()
         threading.Thread(target=web.serve, args=(self, config.HTTP_PORT), daemon=True, name="web").start()
-        log.info("Gemini: %s | alerts: %s | web: http://localhost:%d",
+        threading.Thread(target=discord_bot.run, args=(self,), daemon=True, name="discord").start()
+        log.info("Gemini: %s | alerts: %s | Discord bot: %s | web: http://localhost:%d",
                  " -> ".join(config.GEMINI_MODELS) if vision.gemini_available() else "OFF (no GEMINI_API_KEY)",
-                 ", ".join(alerts.channels()) or "none configured", config.HTTP_PORT)
+                 ", ".join(alerts.channels()) or "none configured",
+                 "on" if config.DISCORD_BOT_TOKEN else "off (no DISCORD_BOT_TOKEN)", config.HTTP_PORT)
         self.mqtt.connect_async(config.MQTT_HOST, config.MQTT_PORT, keepalive=30)
         self.mqtt.loop_forever(retry_first_connection=True)
 

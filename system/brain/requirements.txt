@@ -2,3 +2,4 @@ paho-mqtt>=2.0
 opencv-python-headless>=4.9
 numpy>=1.26
 google-genai>=1.0
+discord.py>=2.4

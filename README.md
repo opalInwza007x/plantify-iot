@@ -117,6 +117,12 @@ rain, tilt` (tilt > `TILT_ALERT` = 30° → "pot knocked over" alert + photo). C
 
 After changing `.env`: `docker compose up -d` in `system/`.
 
+**Discord bot (`/check`, `/photo`, `/ai`, `/water`):** the webhook only sends alerts; the bot answers commands.
+discord.com/developers/applications → New Application → **Bot** → Reset Token → copy into `DISCORD_BOT_TOKEN=`
+in `.env`. Then **OAuth2** → URL Generator → scopes `bot` + `applications.commands`, permissions Send Messages,
+Embed Links, Attach Files → open the generated link → add the bot to your server. `docker compose up -d --build`.
+The commands appear in that server as soon as the brain log says `Discord bot online`.
+
 **Alerts on your phone (easiest = Discord):** Discord server → channel settings → Integrations → Webhooks →
 New Webhook → Copy URL → `DISCORD_WEBHOOK_URL=` in `.env`. (LINE Notify was shut down in 2025; LINE needs a
 Messaging API channel: `LINE_CHANNEL_ACCESS_TOKEN` + `LINE_TO_USER_ID`.)

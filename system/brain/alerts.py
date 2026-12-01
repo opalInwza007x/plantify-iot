@@ -36,8 +36,10 @@ def gate(key: str, cooldown: float | None = None) -> bool:
 
 
 def _post_json(url: str, payload: dict, headers: dict | None = None) -> None:
+    # Discord's Cloudflare blocks Python's default User-Agent (HTTP 403, error 1010), so send our own.
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST",
-                                 headers={"Content-Type": "application/json", **(headers or {})})
+                                 headers={"Content-Type": "application/json", "User-Agent": "Plantify/1.0",
+                                          **(headers or {})})
     urllib.request.urlopen(req, timeout=10).read()
 
 
