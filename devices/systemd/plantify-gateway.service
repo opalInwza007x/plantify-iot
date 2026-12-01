@@ -1,5 +1,5 @@
 [Unit]
-Description=Plantify Pi gateway sensors (MPU6050, I2C module, rain) -> MQTT
+Description=Plantify Pi gateway sensors (rain, water tank) -> MQTT
 After=network-online.target
 Wants=network-online.target
 

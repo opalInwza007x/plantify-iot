@@ -254,7 +254,7 @@ class Brain:
                 self.water(f"Soil {soil:.1f}% < {config.SOIL_LOW:.0f}%", "soil-rule")
         level = values.get("water_level")
         if level is not None and level < config.WATER_LOW:
-            self.alert("warning", f"Water tank is almost empty ({level:.0f}%) - please refill it", key="tank-low")
+            self.alert("warning", "Water tank is EMPTY - please refill it (automatic watering is paused)", key="tank-low")
         temp = values.get("temp")
         if temp is not None and temp > config.TEMP_HIGH:
             self.alert("warning", f"Temperature {temp:.1f}°C is above {config.TEMP_HIGH:.0f}°C", key="temp-high")

@@ -10,3 +10,5 @@ Smart Plantify.pdf
 slides/backup/
 # Arduino build output (devices/flash_esp32.sh flashes esp32_node/firmware/*.bin, not this)
 devices/esp32_node/build/
+# local InfluxDB backups
+backup/

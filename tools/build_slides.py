@@ -635,7 +635,7 @@ text_box(s, 0.92, 1.9, 7.8, 3.4, bullets([
 ], 16, 10))
 photo_box(s, 9.0, 1.85, 3.7, 3.0, "Photo: pump + relay")
 chain = [("Decision", "rule / AI / button"), ("MQTT", "cmd/pump"),
-         ("Pi → USB", "\"PUMP 3\""), ("ESP32 relay", "pump ON 3 s")]
+         ("Pi → USB", "\"PUMP 1\""), ("ESP32 relay", "pump ON 1 s")]
 for i, (t_, b_) in enumerate(chain):
     x = 0.92 + i * 2.0
     card(s, x, 5.55, 1.75, 1.45, t_, b_, size=12, title_size=14, fill=BLUE_TINT if i == 1 else GREEN_TINT,

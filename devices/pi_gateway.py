@@ -1,12 +1,11 @@
 """Raspberry Pi gateway sensors: reads the sensors wired to the Pi's own pins and sends them to MQTT.
 
-Publishes  plantify/sensor/gateway   {"rain": 0, "tilt": 1.3, "aht_temp": 29.1, ...}  every 5 s (at once when rain/motion changes)
+Publishes  plantify/sensor/gateway   {"rain": 0, "tank_water": 1}  every 5 s (at once when rain/tank changes)
 Status     plantify/status/gateway   "online" / "offline" (last will)
 Pump       only if RELAY_PIN is set: listens plantify/cmd/pump, publishes plantify/pump/state.
            In the current build the relay is on the ESP32 (esp32_bridge.py forwards pump commands), so RELAY_PIN = None.
 
-Wiring on the Pi 40-pin header (current plan):
-  MPU6050 + purple I2C module:  VCC -> pin 1 (3V3)   GND -> pin 9   SDA -> pin 3 (GPIO2)   SCL -> pin 5 (GPIO3)
+Wiring on the Pi 40-pin header (final build - no I2C sensors):
   Rain sensor board:            VCC -> pin 17 (3V3!) GND -> pin 14  DO  -> pin 13 (GPIO27)   (AO not used: the Pi has no ADC)
   Water level sensor (tank):    +   -> pin 1 (3V3!)  -   -> pin 9   S   -> pin 11 (GPIO17)   (read as 0/1: 1 = touches water)
 
@@ -32,8 +31,9 @@ import time
 SENSORS = [
     {"name": "rain", "kind": "digital", "pin": 27, "pull": "up", "invert": True},  # rain board DO: LOW = wet
     {"name": "tank_water", "kind": "digital", "pin": 17, "pull": "down"},          # water level S: HIGH = in water
-    {"name": "tilt", "kind": "mpu6050", "address": 0x68},                         # degrees moved from start position
-    {"name": "aht", "kind": "aht20", "address": 0x38},                            # purple module, if it is an AHT20
+    # Not in the final build (uncomment if wired: SDA -> pin 3 GPIO2, SCL -> pin 5 GPIO3, VCC -> pin 1 3V3):
+    # {"name": "tilt", "kind": "mpu6050", "address": 0x68},                       # degrees moved from start position
+    # {"name": "aht", "kind": "aht20", "address": 0x38},                          # purple AHT20 module
     # {"name": "motion", "kind": "digital", "pin": 22, "pull": "down"},           # HC-SR501 PIR: HIGH = motion
     # {"name": "lux", "kind": "bh1750", "address": 0x23},                         # BH1750 light sensor
     # {"name": "soil_raw", "kind": "ads1115", "address": 0x48, "channel": 0},     # analog probe via ADS1115

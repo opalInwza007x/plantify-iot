@@ -48,7 +48,7 @@ Broker: `<laptop IP>:1883`, no username/password. All sensor payloads are JSON o
 | `plantify/sensor/gateway` | Raspberry Pi → server | `{"rain":0,"tilt":1.3}` every 5 s (MPU6050 tilt, rain DO) |
 | `plantify/camera/image` | camera → server | JPEG bytes |
 | `plantify/vision` | server → any | plant-health verdict (JSON, retained) |
-| `plantify/cmd/pump` | server → Pi bridge → (USB `PUMP 3`) ESP32 relay | `{"on":true,"seconds":3,"reason":"..."}` |
+| `plantify/cmd/pump` | server → Pi bridge → (USB `PUMP 1`) ESP32 relay | `{"on":true,"seconds":1,"reason":"..."}` |
 | `plantify/pump/state` | ESP32 → Pi bridge → server | `{"on":true}` / `{"on":false}` |
 | `plantify/cmd/camera` | server → camera | `{"capture":true}` = take a photo now |
 | `plantify/alert` | server → any | `{"level":"warning","message":"..."}` |
@@ -111,7 +111,7 @@ rain, tilt` (tilt > `TILT_ALERT` = 30° → "pot knocked over" alert + photo). C
 | `CV_HEALTHY_GREEN_SHARE` | 0.955 | OpenCV: healthy if this share of the plant is green |
 | `CV_ROI` | empty | crop `x,y,w,h` (fractions) before the colour check |
 | `SOIL_LOW` / `SOIL_WET` | 30 / 60 | water below 30 %; the AI may only water below 60 % |
-| `PUMP_SECONDS` / `PUMP_COOLDOWN` | 3 / 300 | pump run time and minimum time between waterings |
+| `PUMP_SECONDS` / `PUMP_COOLDOWN` | 1 / 300 | pump run time and minimum time between waterings |
 | `SOIL_RAW_DRY` / `SOIL_RAW_WET` | 3200 / 1300 | soil probe calibration (raw ADC) |
 | `DISCORD_WEBHOOK_URL`, `TELEGRAM_*`, `LINE_*` | empty | fill one to get alerts on your phone |
 

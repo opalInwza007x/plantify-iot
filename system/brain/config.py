@@ -42,7 +42,7 @@ DATA_DIR = Path(os.environ.get("DATA_DIR", Path(__file__).resolve().parent / "da
 T_SENSOR = "plantify/sensor/+"        # device -> server : JSON numbers, last level = device id
 T_CAMERA_IMAGE = "plantify/camera/image"  # camera -> server : JPEG bytes
 T_VISION = "plantify/vision"          # server -> all    : plant health verdict (JSON)
-T_CMD_PUMP = "plantify/cmd/pump"      # server -> Pi     : {"on": true, "seconds": 3, "reason": "..."}
+T_CMD_PUMP = "plantify/cmd/pump"      # server -> Pi     : {"on": true, "seconds": 1, "reason": "..."}
 T_CMD_CAMERA = "plantify/cmd/camera"  # server -> camera : {"capture": true}
 T_PUMP_STATE = "plantify/pump/state"  # Pi -> server     : {"on": true/false}
 T_STATUS = "plantify/status/+"        # device -> server : "online" / "offline" (retained, LWT)
@@ -70,7 +70,7 @@ GEMINI_BUTTON_RESERVE = int(_num("GEMINI_BUTTON_RESERVE", 10))  # calls per day 
 # --- Rules ---
 SOIL_LOW = _num("SOIL_LOW", 30)
 SOIL_WET = _num("SOIL_WET", 60)
-PUMP_SECONDS = _num("PUMP_SECONDS", 3)
+PUMP_SECONDS = _num("PUMP_SECONDS", 1)
 PUMP_COOLDOWN = _num("PUMP_COOLDOWN", 300)
 TEMP_HIGH = _num("TEMP_HIGH", 38)
 TILT_ALERT = _num("TILT_ALERT", 30)  # MPU6050: alert when the pot moved more than this (degrees)
