@@ -10,9 +10,9 @@
 
   Wiring (ESP32-S3-DevKitC-1 / N16R8, all on the LEFT pin header):
     3V3    -> VCC of DHT11, soil, LDR
-    GPIO4  -> DHT11 DATA
+    GPIO4  -> LDR S
     GPIO5  -> soil moisture AO
-    GPIO7  -> LDR S
+    GPIO7  -> DHT11 DATA
     GPIO10 -> relay S / IN          relay + -> 5V pin
     (Rain sensor, MPU6050 and the purple I2C module are on the Raspberry Pi -> pi_gateway.py,
      so the Pi gateway has its own sensors (rubric item 4). If any I2C board is put on GPIO8/9 here,
@@ -46,7 +46,7 @@ const char* DEVICE_ID = "node1";
 const unsigned long SEND_EVERY_MS = 5000;
 
 #define USE_DHT
-#define DHT_PIN    4
+#define DHT_PIN    7
 #define DHT_TYPE   DHT11
 #define USE_SOIL
 #define SOIL_PIN   5
@@ -54,7 +54,7 @@ const unsigned long SEND_EVERY_MS = 5000;
 #define RAIN_PIN   6
 #define RAIN_WET_BELOW 3000          // rain AO: dry plate ~4095, wetter = lower. Below this -> "rain":1
 #define USE_LDR
-#define LDR_PIN    7
+#define LDR_PIN    4
 #define I2C_SDA    8                 // MPU6050 + purple module (found automatically at start)
 #define I2C_SCL    9
 #define USE_RELAY
